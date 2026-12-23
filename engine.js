@@ -63,7 +63,7 @@
     for (let n = 1; n <= CONFIG.maxLevels; n++) {
       const url = CONFIG.levelUrl(n);
       try {
-        const res = await fetch(url, { cache: 'no-store' });
+        const res = await fetch(url);
         if (!res.ok) break;
 
         const html = await res.text();
@@ -649,7 +649,101 @@
       vibrate(ms);
     }
   }
+function setupPWA() {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
 
+    let deferredPrompt = null;
+    const btnHud = document.getElementById('btn-install-hud');
+    const btnStart = document.getElementById('btn-install-start');
+    const iosHint = document.getElementById('ios-install-hint');
+
+    const toggleInstallButtons = (show) => {
+      btnHud?.classList.toggle('hidden', !show);
+      btnStart?.classList.toggle('hidden', !show);
+    };
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      toggleInstallButtons(true);
+    });
+
+    const triggerInstall = async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        deferredPrompt = null;
+        toggleInstallButtons(false);
+      }
+    };
+
+    btnHud?.addEventListener('click', triggerInstall);
+    btnStart?.addEventListener('click', triggerInstall);
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      toggleInstallButtons(false);
+    });
+
+    // iOS Safari does not fire beforeinstallprompt
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (isIOS && !isStandalone) {
+      iosHint?.classList.remove('hidden');
+    }
+  }function setupPWA() {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    const btnHud = document.getElementById('btn-install-hud');
+    const btnStart = document.getElementById('btn-install-start');
+    const iosHint = document.getElementById('ios-install-hint');
+
+    const toggleInstallButtons = (show) => {
+      btnHud?.classList.toggle('hidden', !show);
+      btnStart?.classList.toggle('hidden', !show);
+    };
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      toggleInstallButtons(true);
+    });
+
+    const triggerInstall = async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        deferredPrompt = null;
+        toggleInstallButtons(false);
+      }
+    };
+
+    btnHud?.addEventListener('click', triggerInstall);
+    btnStart?.addEventListener('click', triggerInstall);
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      toggleInstallButtons(false);
+    });
+
+    // iOS Safari does not fire beforeinstallprompt
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (isIOS && !isStandalone) {
+      iosHint?.classList.remove('hidden');
+    }
+  }
   // ---------------------------------------------------------
   // 8. BOOTSTRAP
   // ---------------------------------------------------------
