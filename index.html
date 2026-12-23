@@ -24,7 +24,16 @@
         <span id="level-timer">00.0s</span>
       </div>
     </div>
-
+    
+<div class="hud-right">
+      <div class="tilt-gauge" title="Live Tilt">
+        <div id="tilt-dot"></div>
+      </div>
+      <button id="btn-install-hud" class="icon-btn hidden" title="Install App">⬇</button>
+      <button id="btn-calibrate" class="icon-btn" title="Calibrate Neutral Tilt">◎</button>
+      <button id="btn-restart" class="icon-btn" title="Restart Level">↻</button>
+    </div>
+    
     <div class="hud-right">
       <div class="tilt-gauge" title="Live Tilt">
         <div id="tilt-dot"></div>
@@ -38,12 +47,14 @@
     <canvas id="game-canvas"></canvas>
 
     <!-- Start / Permission Overlay -->
-    <div id="overlay-start" class="overlay">
+<div id="overlay-start" class="overlay">
       <div class="card">
         <h1>Gyro Maze</h1>
         <p id="start-msg">Tilt your device to guide the sphere to the glowing portal.</p>
         <button id="btn-start-gyro" class="primary-btn">Start with Gyro</button>
         <button id="btn-start-fallback" class="secondary-btn">Play with Keyboard / Drag</button>
+        <button id="btn-install-start" class="secondary-btn install-btn hidden">Install App</button>
+        <p id="ios-install-hint" class="hint hidden">To install on iPhone/iPad: tap Share → Add to Home Screen.</p>
         <p class="hint">Hold your phone at a comfortable angle before tapping Start — it auto-calibrates.</p>
       </div>
     </div>
