@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gyro Maze</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hud">
+    <div class="hud-left">
+      <button id="btn-levels" class="icon-btn" title="Select Level">☰</button>
+      <div class="level-meta">
+        <span id="level-title">Loading...</span>
+        <span id="level-timer">00.0s</span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <div class="tilt-gauge" title="Live Tilt">
+        <div id="tilt-dot"></div>
+      </div>
+      <button id="btn-calibrate" class="icon-btn" title="Calibrate Neutral Tilt">◎</button>
+      <button id="btn-restart" class="icon-btn" title="Restart Level">↻</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Start / Permission Overlay -->
+    <div id="overlay-start" class="overlay">
+      <div class="card">
+        <h1>Gyro Maze</h1>
+        <p id="start-msg">Tilt your device to guide the sphere to the glowing portal.</p>
+        <button id="btn-start-gyro" class="primary-btn">Start with Gyro</button>
+        <button id="btn-start-fallback" class="secondary-btn">Play with Keyboard / Drag</button>
+        <p class="hint">Hold your phone at a comfortable angle before tapping Start — it auto-calibrates.</p>
+      </div>
+    </div>
+
+    <!-- Win Overlay -->
+    <div id="overlay-win" class="overlay hidden">
+      <div class="card">
+        <h2>Level Clear</h2>
+        <p id="win-stats"></p>
+        <button id="btn-next-level" class="primary-btn">Next Level</button>
+        <button id="btn-replay-level" class="secondary-btn">Replay</button>
+      </div>
+    </div>
+
+    <!-- Level Selector Modal -->
+    <div id="overlay-levels" class="overlay hidden">
+      <div class="card level-drawer">
+        <div class="drawer-header">
+          <h2>Levels</h2>
+          <button id="btn-close-levels" class="icon-btn">✕</button>
+        </div>
+        <div id="level-list" class="level-list"></div>
+      </div>
+    </div>
+
+    <!-- Error Overlay -->
+    <div id="overlay-error" class="overlay hidden">
+      <div class="card">
+        <h2>Could Not Load Levels</h2>
+        <p id="error-msg"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="engine.js"></script>
+</body>
+</html>
