@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+  <section
+    data-maze-level
+    data-title="Vector Vault"
+    data-subtitle="Custom SVG layout"
+    data-accent="#a855f7"
+    data-wall-color="#1e1b2e"
+    data-wall-stroke="#4c1d95"
+    data-ball-radius="13"
+    data-gravity="1500"
+  >
+    <svg class="maze-svg" viewBox="0 0 400 600">
+      <!-- Outer Frame -->
+      <rect class="wall" x="0" y="0" width="400" height="16" />
+      <rect class="wall" x="0" y="584" width="400" height="16" />
+      <rect class="wall" x="0" y="0" width="16" height="600" />
+      <rect class="wall" x="384" y="0" width="16" height="600" />
+
+      <!-- Internal Shelves & Divider -->
+      <rect class="wall" x="16" y="120" width="290" height="16" />
+      <rect class="wall" x="94" y="240" width="290" height="16" />
+      <rect class="wall" x="16" y="360" width="290" height="16" />
+      <rect class="wall" x="192" y="430" width="16" height="154" />
+
+      <!-- Trap Holes -->
+      <circle class="hole" cx="200" cy="165" r="16" />
+      <circle class="hole" cx="210" cy="330" r="16" />
+      <circle class="hole" cx="290" cy="480" r="18" />
+      <circle class="hole" cx="135" cy="460" r="16" />
+
+      <!-- Start & Goal -->
+      <circle class="start" cx="60" cy="60" r="14" />
+      <circle class="goal" cx="90" cy="520" r="20" />
+    </svg>
+  </section>
+</body>
+</html>
