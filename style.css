@@ -230,3 +230,38 @@ html, body {
   font-size: 0.78rem;
   margin-top: 2px;
 }
+.hidden {
+  display: none !important;
+}
+
+.install-btn {
+  margin-top: 10px;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hud {
+  padding-top: env(safe-area-inset-top);
+  height: calc(56px + env(safe-area-inset-top));
+}
+
+.stage {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}.hidden {
+  display: none !important;
+}
+
+.install-btn {
+  margin-top: 10px;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hud {
+  padding-top: env(safe-area-inset-top);
+  height: calc(56px + env(safe-area-inset-top));
+}
+
+.stage {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
